@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She Can Foundation | Empowering Women, One Story at a Time</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --charcoal: #0F0F0F;
+            --terracotta: #D4623A;
+            --gold: #E8B86D;
+            --cream: #FAF6F0;
+            --offwhite: #F5F0E8;
+            --dark-bg: #0A0A0A;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--offwhite);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .display-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 900;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--terracotta);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #b84f2c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 98, 58, 0.2);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            border: 1px solid rgba(245, 240, 232, 0.3);
+            color: var(--offwhite);
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--offwhite);
+            color: var(--charcoal);
+        }
+
+        /* --- Scroll Reveal --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 0;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--offwhite);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--offwhite);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 400;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .donate-btn {
+            background-color: var(--terracotta);
+            padding: 0.8rem 1.8rem;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            background-color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: var(--offwhite);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+            height: 100%;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .hero-content h1 span {
+            color: var(--terracotta);
+        }
+
+        .hero-content .subtext {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            height: 75vh;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        .hero-tag {
+            position: absolute;
+            top: 20%;
+            left: -20px;
+            background: var(--terracotta);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transform: rotate(-90deg) translateX(-50%);
+            transform-origin: left top;
+            z-index: 10;
+        }
+
+        /* --- Marquee --- */
+        .marquee {
+            background: var(--terracotta);
+            color: white;
+            padding: 1.5rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-content span {
+            margin-right: 2rem;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 6rem 0;
+            background-color: var(--cream);
+            background-image: radial-gradient(circle, rgba(212,98,58,0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .about-content {
+            position: relative;
+        }
+
+        .section-num-bg {
+            position: absolute;
+            top: -6.5rem;
+            left: -1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            color: var(--terracotta);
+            opacity: 0.15;
+            line-height: 1;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .section-label {
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.8rem;
+            color: var(--terracotta);
+            margin-bottom: 0.2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .label-accent {
+            width: 60px;
+            height: 4px;
+            background-color: var(--terracotta);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-content h2 {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: rgba(15, 15, 15, 0.8);
+            max-width: 90%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 16px;
+            border-top: 3px solid var(--terracotta);
+            text-align: left;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(212,98,58,0.15);
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--terracotta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .stat-card .label {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 0;
+            line-height: 1.2;
+        }
+
+        .stat-card .desc {
+            font-size: 0.95rem;
+            opacity: 1;
+            color: #666;
+            font-weight: 300;
+            margin-top: -0.8rem;
+        }
+
+        /* --- Quote Section --- */
+        .quote-section {
+            padding: 10rem 0;
+            background-color: var(--charcoal);
+            color: var(--offwhite);
+            text-align: center;
+        }
+
+        .quote-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-style: italic;
+            line-height: 1.2;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .quote-text::before {
+            content: '"';
+            position: absolute;
+            top: -2rem;
+            left: -2rem;
+            font-size: 8rem;
+            opacity: 0.1;
+            color: var(--terracotta);
+        }
+
+        .founder-info h4 {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--terracotta);
+        }
+
+        .founder-info p {
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* --- Mission Section --- */
+        .mission {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 90vh;
+        }
+
+        .mission-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mission-content {
+            background-color: var(--cream);
+            padding: 10% 15%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .mission-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .mission-content p {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: rgba(15,15,15,0.8);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .pillar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .pillar-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--terracotta);
+            border-radius: 50%;
+        }
+
+        /* --- Join Section --- */
+        .join {
+            background-color: var(--dark-bg);
+            color: var(--offwhite);
+            padding: 10rem 0;
+            text-align: center;
+        }
+
+        .join h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .join .subtext {
+            font-size: 1.2rem;
+            margin-bottom: 5rem;
+            opacity: 0.7;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .join-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .join-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 4rem 2rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .join-card:hover {
+            transform: translateY(-15px);
+            background: rgba(255,255,255,0.05);
+            border-color: var(--terracotta);
+        }
+
+        .join-card .icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .join-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .join-card p {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-bottom: 2.5rem;
+            min-height: 3em;
+        }
+
+        .join-cta {
+            font-size: 1.2rem;
+            padding: 1.5rem 4rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #050505;
+            color: var(--offwhite);
+            padding: 8rem 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.2fr;
+            gap: 6rem;
+            margin-bottom: 6rem;
+        }
+
+        .footer-brand .logo {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.5;
+            max-width: 300px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-family: 'DM Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.8rem;
+            margin-bottom: 2rem;
+            color: var(--terracotta);
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+
+        .social-links a {
+            opacity: 0.6;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--offwhite);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover svg {
+            fill: var(--terracotta);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            opacity: 0.4;
+        }
+
+        /* --- Animations --- */
+        .fade-up {
+            animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.3s; }
+        .stagger-3 { animation-delay: 0.5s; }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .hero-grid, .about-grid, .mission, .join-cards, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                height: auto;
+                padding: 120px 0 60px;
+            }
+
+            .hero-grid {
+                gap: 3rem;
+            }
+
+            .hero-image-wrapper {
+                height: 50vh;
+                order: -1;
+            }
+
+            .hero-content h1 {
+                font-size: 12vw;
+            }
+
+            .about-grid {
+                gap: 4rem;
+            }
+
+            .mission-image {
+                height: 40vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 70px;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .about-content h2, .mission-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .join-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="She Can Foundation Logo" style="height: 48px; width: 48px; object-fit: contain; margin-right: 10px;">
+                She Can Foundation
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="https://shecanfoundation.org/our-certificate">Our Certificate</a></li>
+                <li><a href="https://shecanfoundation.org/donate" class="btn donate-btn">Donate</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1 class="fade-up stagger-1">
+                    Empowering<br>
+                    <span>Women,</span><br>
+                    One Story at a Time
+                </h1>
+                <p class="subtext fade-up stagger-2">We don't ask for much — just help us with what you can. Be it Money, Skill or Your Time.</p>
+                <div class="hero-btns fade-up stagger-3">
+                    <a href="https://shecanfoundation.org/donate" class="btn btn-primary">Donate Now</a>
+                    <a href="#about" class="btn btn-ghost">Our Story</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper fade-up stagger-3">
+                <div class="hero-tag">Est. 2018 · India</div>
+                <img src="download.jpg" alt="Woman empowerment" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>EDUCATE · EMPOWER · ELEVATE · SHE CAN · GOVT. REG. NGO · EDUCATE · EMPOWER · ELEVATE · SHE CAN · GOVT. REG. NGO · EDUCATE · EMPOWER · ELEVATE · SHE CAN · GOVT. REG. NGO · </span>
+            <span>EDUCATE · EMPOWER · ELEVATE · SHE CAN · GOVT. REG. NGO · EDUCATE · EMPOWER · ELEVATE · SHE CAN · GOVT. REG. NGO · EDUCATE · EMPOWER · ELEVATE · SHE CAN · GOVT. REG. NGO · </span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-content reveal">
+                <span class="section-num-bg">01</span>
+                <span class="section-label">Who We Are</span>
+                <div class="label-accent"></div>
+                <h2>Global Vision, Local Action</h2>
+                <div class="about-text">
+                    <p>We are She Can Foundation, a non-governmental organization registered under the Indian Society Act, 1860, dedicated to empowering women and creating a more equitable society.</p>
+                    <p>We provide support, resources, and training to women in communities across the globe, working closely with local organizations, governments, and communities to ensure our programs are effective and sustainable.</p>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card reveal stagger-1">
+                    <div class="card-icon">✓</div>
+                    <span class="label">GOVT. REGISTERED</span>
+                    <span class="desc">Official NGO Status</span>
+                </div>
+                <div class="stat-card reveal stagger-2">
+                    <div class="card-icon">§</div>
+                    <span class="label">INDIAN SOCIETY ACT 1860</span>
+                    <span class="desc">Legal Framework</span>
+                </div>
+                <div class="stat-card reveal stagger-1">
+                    <div class="card-icon">◎</div>
+                    <span class="label">GLOBAL REACH</span>
+                    <span class="desc">Impacting Lives Worldwide</span>
+                </div>
+                <div class="stat-card reveal stagger-2">
+                    <div class="card-icon">♀</div>
+                    <span class="label">WOMEN FIRST</span>
+                    <span class="desc">Core Mission Value</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Quote Section -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="quote-container reveal">
+                <p class="quote-text">Together, we can break down barriers and empower women. If we all do our part, there is no challenge too great to overcome.</p>
+                <div class="founder-info">
+                    <h4>REETA MISHRA</h4>
+                    <p>Founder & President, She Can Foundation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=800&q=80" alt="Our Journey" class="mission-image reveal">
+        <div class="mission-content reveal">
+            <h2>How It Started</h2>
+            <p>She Can Foundation was founded by a group of individuals who shared a common vision of creating a world where every woman has the opportunity to thrive and succeed. We recognized countless barriers that prevent women from reaching their full potential, and we set out to break them down.</p>
+            <hr>
+            <ul class="pillar-list">
+                <li class="pillar-item"><span class="dot"></span> Support</li>
+                <li class="pillar-item"><span class="dot"></span> Resources</li>
+                <li class="pillar-item"><span class="dot"></span> Training</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Join Us Section -->
+    <section class="join" id="join">
+        <div class="container">
+            <h2 class="reveal">Ready to Make a Difference?</h2>
+            <p class="subtext reveal">Change doesn't happen in isolation. Join our collective effort to empower the next generation of female leaders.</p>
+            
+            <div class="join-cards">
+                <div class="join-card reveal stagger-1">
+                    <span class="icon">🤝</span>
+                    <h3>Volunteer</h3>
+                    <p>Contribute your time and ideas to create real impact in women's lives.</p>
+                    <a href="https://shecanfoundation.org/donate" class="btn btn-ghost">Learn More</a>
+                </div>
+                <div class="join-card reveal stagger-2">
+                    <span class="icon">✨</span>
+                    <h3>Mentor</h3>
+                    <p>Share your skills and passion to help women in communities across the globe.</p>
+                    <a href="https://shecanfoundation.org/donate" class="btn btn-ghost">Learn More</a>
+                </div>
+                <div class="join-card reveal stagger-3">
+                    <span class="icon">💖</span>
+                    <h3>Donate</h3>
+                    <p>Support our mission with what you can — every contribution matters.</p>
+                    <a href="https://shecanfoundation.org/donate" class="btn btn-ghost">Give Now</a>
+                </div>
+            </div>
+
+            <a href="https://shecanfoundation.org/donate" class="btn btn-primary join-cta reveal">Join She Can Foundation &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="logo.png" alt="She Can Foundation Logo" style="height: 48px; width: 48px; object-fit: contain; margin-right: 10px;">
+                        She Can Foundation
+                    </a>
+                    <p>NGO Registered under the Indian Society Act, 1860</p>
+                    <p>"She Can. She Will. She Does."</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/_shecanfoundation_" target="_blank" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/shecanfoundation" target="_blank" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="https://shecanfoundation.org/our-certificate">Our Certificate</a></li>
+                        <li><a href="https://shecanfoundation.org/donate">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>president@shecanfoundation.org</p>
+                    <p>+91-8283841830</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 She Can Foundation. All rights reserved.</p>
+                <p>Made with ♥ for every woman who was told she can't.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Intersection Observer for Scroll Reveals ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // --- Smooth Scroll for Anchor Links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
